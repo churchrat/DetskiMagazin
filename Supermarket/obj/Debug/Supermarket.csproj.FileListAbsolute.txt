@@ -1,0 +1,16 @@
+C:\Mihail Krustev 11a\Supermarket\Supermarket\bin\Debug\Supermarket.exe.config
+C:\Mihail Krustev 11a\Supermarket\Supermarket\bin\Debug\Supermarket.exe
+C:\Mihail Krustev 11a\Supermarket\Supermarket\bin\Debug\Supermarket.pdb
+C:\Mihail Krustev 11a\Supermarket\Supermarket\bin\Debug\EntityFramework.dll
+C:\Mihail Krustev 11a\Supermarket\Supermarket\bin\Debug\EntityFramework.SqlServer.dll
+C:\Mihail Krustev 11a\Supermarket\Supermarket\bin\Debug\EntityFramework.xml
+C:\Mihail Krustev 11a\Supermarket\Supermarket\bin\Debug\EntityFramework.SqlServer.xml
+C:\Mihail Krustev 11a\Supermarket\Supermarket\obj\Debug\Supermarket.csproj.AssemblyReference.cache
+C:\Mihail Krustev 11a\Supermarket\Supermarket\obj\Debug\Supermarket.Properties.Resources.resources
+C:\Mihail Krustev 11a\Supermarket\Supermarket\obj\Debug\Supermarket.csproj.GenerateResource.cache
+C:\Mihail Krustev 11a\Supermarket\Supermarket\obj\Debug\Supermarket.csproj.CoreCompileInputs.cache
+C:\Mihail Krustev 11a\Supermarket\Supermarket\obj\Debug\Supermar.2B1DEBD3.Up2Date
+C:\Mihail Krustev 11a\Supermarket\Supermarket\obj\Debug\Supermarket.exe
+C:\Mihail Krustev 11a\Supermarket\Supermarket\obj\Debug\Supermarket.pdb
+C:\Mihail Krustev 11a\Supermarket\Supermarket\obj\Debug\Supermarket.exe.config
+C:\Mihail Krustev 11a\Supermarket\Supermarket\obj\Debug\Supermarket.Migrations.FirstMigration.resources
