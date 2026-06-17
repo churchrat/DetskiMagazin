@@ -14,3 +14,19 @@ C:\Mihail Krustev 11a\Supermarket\Supermarket\obj\Debug\Supermarket.exe
 C:\Mihail Krustev 11a\Supermarket\Supermarket\obj\Debug\Supermarket.pdb
 C:\Mihail Krustev 11a\Supermarket\Supermarket\obj\Debug\Supermarket.exe.config
 C:\Mihail Krustev 11a\Supermarket\Supermarket\obj\Debug\Supermarket.Migrations.FirstMigration.resources
+D:\Supermarket\Supermarket\bin\Debug\Supermarket.exe.config
+D:\Supermarket\Supermarket\bin\Debug\Supermarket.exe
+D:\Supermarket\Supermarket\bin\Debug\Supermarket.pdb
+D:\Supermarket\Supermarket\bin\Debug\EntityFramework.dll
+D:\Supermarket\Supermarket\bin\Debug\EntityFramework.SqlServer.dll
+D:\Supermarket\Supermarket\bin\Debug\EntityFramework.xml
+D:\Supermarket\Supermarket\bin\Debug\EntityFramework.SqlServer.xml
+D:\Supermarket\Supermarket\obj\Debug\Supermarket.csproj.AssemblyReference.cache
+D:\Supermarket\Supermarket\obj\Debug\Supermarket.Migrations.FirstMigration.resources
+D:\Supermarket\Supermarket\obj\Debug\Supermarket.Properties.Resources.resources
+D:\Supermarket\Supermarket\obj\Debug\Supermarket.csproj.GenerateResource.cache
+D:\Supermarket\Supermarket\obj\Debug\Supermarket.csproj.CoreCompileInputs.cache
+D:\Supermarket\Supermarket\obj\Debug\Supermar.2B1DEBD3.Up2Date
+D:\Supermarket\Supermarket\obj\Debug\Supermarket.exe
+D:\Supermarket\Supermarket\obj\Debug\Supermarket.pdb
+D:\Supermarket\Supermarket\obj\Debug\Supermarket.Form1.resources

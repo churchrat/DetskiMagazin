@@ -1,0 +1,242 @@
+﻿using Supermarket.Controller;
+using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+
+namespace Supermarket
+{
+    public partial class Form1 : Form
+    {
+        private readonly ProductsController controller = new ProductsController();
+ 
+        public Form1()
+        {
+            InitializeComponent();
+            LoadTypes();
+            LoadProducts();
+        }
+ 
+        // ── Loaders ─────────────────────────────────────────────────────────────
+ 
+        private void LoadTypes()
+        {
+            DataTable types = controller.GetAllTypes();
+ 
+            comboBoxType.DataSource    = types;
+            comboBoxType.DisplayMember = "TypeName";
+            comboBoxType.ValueMember   = "Id";
+            comboBoxType.SelectedIndex = -1;
+        }
+ 
+        private void LoadProducts()
+        {
+            dataGridViewProducts.DataSource = controller.GetAllProducts();
+ 
+            if (dataGridViewProducts.Columns["Id"]       != null) dataGridViewProducts.Columns["Id"].HeaderText       = "ID";
+            if (dataGridViewProducts.Columns["Name"]     != null) dataGridViewProducts.Columns["Name"].HeaderText     = "Име";
+            if (dataGridViewProducts.Columns["Desc"]     != null) dataGridViewProducts.Columns["Desc"].HeaderText     = "Описание";
+            if (dataGridViewProducts.Columns["Price"]    != null) dataGridViewProducts.Columns["Price"].HeaderText    = "Цена";
+            if (dataGridViewProducts.Columns["Size"]     != null) dataGridViewProducts.Columns["Size"].HeaderText     = "Размер";
+            if (dataGridViewProducts.Columns["Gender"]   != null) dataGridViewProducts.Columns["Gender"].HeaderText   = "Вид";
+            if (dataGridViewProducts.Columns["TypeName"] != null) dataGridViewProducts.Columns["TypeName"].HeaderText = "Тип";
+        }
+ 
+        private void Form1_Load(object sender, EventArgs e) { }
+ 
+        // ── Row click → populate fields ──────────────────────────────────────────
+        // Using CellClick instead of SelectionChanged so this ONLY fires on an
+        // actual user click, never during DataSource rebind or InitializeComponent.
+ 
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Naming", "IDE1006:Naming rule violation", Justification = "Windows Forms designer generated event handler name; keep for designer compatibility.")]
+        private void dataGridViewProducts_CellClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex < 0) return;
+
+            DataGridViewRow row = dataGridViewProducts.Rows[e.RowIndex];
+            var drv = row.DataBoundItem as DataRowView;
+            if (drv == null) return;
+
+            textBoxId.Text = drv["Id"].ToString();
+            textBoxName.Text = row.Cells["Name"].Value?.ToString();
+            textBoxDesc.Text = row.Cells["Desc"].Value?.ToString();
+            textBoxPrice.Text = row.Cells["Price"].Value?.ToString();
+            textBoxSize.Text = row.Cells["Size"].Value?.ToString();
+
+            // Gender: "Момче" → 0, "Момиче" → 1
+            comboBoxGender.SelectedIndex =
+                row.Cells["Gender"].Value?.ToString() == "Момче" ? 0 : 1;
+
+            // Match comboBoxType using the TypeName from the grid row.
+            string typeName = row.Cells["TypeName"].Value?.ToString();
+            DataTable types = (DataTable)comboBoxType.DataSource;
+
+            foreach (DataRow typeRow in types.Rows)
+            {
+                if (typeRow["TypeName"].ToString() == typeName)
+                {
+                    comboBoxType.SelectedValue = typeRow["Id"];
+                    break;
+                }
+            }
+        }
+
+        private void dataGridViewProducts_SelectionChanged(object sender, EventArgs e)
+        {
+            // Intentionally left empty.
+            // We populate fields on CellClick to avoid firing during DataSource rebinds.
+        }
+ 
+        // ── Helper: read Id directly from highlighted grid row ────────────────────
+ 
+        private int GetSelectedId()
+        {
+            if (dataGridViewProducts.CurrentRow == null) return -1;
+            var drv = dataGridViewProducts.CurrentRow.DataBoundItem as DataRowView;
+            if (drv == null) return -1;
+            return Convert.ToInt32(drv["Id"]);
+        }
+ 
+        // ── Add ──────────────────────────────────────────────────────────────────
+ 
+        private void buttonAdd_Click(object sender, EventArgs e)
+        {
+            if (!ValidateFields()) return;
+ 
+            controller.AddProduct(
+                textBoxName.Text,
+                textBoxDesc.Text,
+                decimal.Parse(textBoxPrice.Text),
+                textBoxSize.Text,
+                comboBoxGender.SelectedIndex,
+                (int)comboBoxType.SelectedValue
+            );
+ 
+            MessageBox.Show("Продуктът беше добавен успешно!", "Успех",
+                MessageBoxButtons.OK, MessageBoxIcon.Information);
+ 
+            ClearFields();
+            LoadProducts();
+        }
+ 
+        // ── Update ───────────────────────────────────────────────────────────────
+ 
+        private void buttonUpdate_Click(object sender, EventArgs e)
+        {
+            int id = GetSelectedId();
+ 
+            if (id < 0)
+            {
+                MessageBox.Show("Изберете продукт от списъка за редактиране.", "Внимание",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+ 
+            if (!ValidateFields()) return;
+ 
+            controller.UpdateProduct(
+                id,
+                textBoxName.Text,
+                textBoxDesc.Text,
+                decimal.Parse(textBoxPrice.Text),
+                textBoxSize.Text,
+                comboBoxGender.SelectedIndex,
+                (int)comboBoxType.SelectedValue
+            );
+ 
+            MessageBox.Show("Продуктът беше обновен успешно!", "Успех",
+                MessageBoxButtons.OK, MessageBoxIcon.Information);
+ 
+            ClearFields();
+            LoadProducts();
+        }
+ 
+        // ── Delete ───────────────────────────────────────────────────────────────
+ 
+        private void buttonDelete_Click(object sender, EventArgs e)
+        {
+            int id = GetSelectedId();
+ 
+            if (id < 0)
+            {
+                MessageBox.Show("Изберете продукт от списъка за изтриване.", "Внимание",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+ 
+            DialogResult confirm = MessageBox.Show(
+                $"Сигурни ли сте, че искате да изтриете \"{textBoxName.Text}\"?",
+                "Потвърждение",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question
+            );
+ 
+            if (confirm != DialogResult.Yes) return;
+ 
+            controller.DeleteProduct(id);
+ 
+            MessageBox.Show("Продуктът беше изтрит успешно!", "Успех",
+                MessageBoxButtons.OK, MessageBoxIcon.Information);
+ 
+            ClearFields();
+            LoadProducts();
+        }
+ 
+        // ── Clear ────────────────────────────────────────────────────────────────
+ 
+        private void buttonClear_Click(object sender, EventArgs e)
+        {
+            ClearFields();
+        }
+ 
+        private void ClearFields()
+        {
+            textBoxId.Text    = string.Empty;
+            textBoxName.Clear();
+            textBoxDesc.Clear();
+            textBoxPrice.Clear();
+            textBoxSize.Clear();
+            comboBoxGender.SelectedIndex = -1;
+            comboBoxType.SelectedIndex   = -1;
+        }
+ 
+        // ── Validation ───────────────────────────────────────────────────────────
+ 
+        private bool ValidateFields()
+        {
+            if (string.IsNullOrWhiteSpace(textBoxName.Text))
+            {
+                MessageBox.Show("Моля, въведете ime на продукта.", "Грешка",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return false;
+            }
+ 
+            if (!decimal.TryParse(textBoxPrice.Text, out _))
+            {
+                MessageBox.Show("Моля, въведете валидна цена.", "Грешка",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return false;
+            }
+ 
+            if (comboBoxGender.SelectedIndex < 0)
+            {
+                MessageBox.Show("Моля, изберете вид (Момче / Момиче).", "Грешка",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return false;
+            }
+ 
+            if (comboBoxType.SelectedValue == null)
+            {
+                MessageBox.Show("Моля, изберете тип на продукта.", "Грешка",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return false;
+            }
+            return true;
+        }
+    }
+}
